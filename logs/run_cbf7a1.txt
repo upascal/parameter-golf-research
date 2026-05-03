@@ -1,0 +1,174 @@
+====================================================================================================
+Hyperparameters:
+  adam_eps: 1e-08
+  adam_wd: 0.02
+  beta1: 0.9
+  beta2: 0.99
+  compressor: brotli
+  cuda_graphs: True
+  data_dir: /runpod-volume
+  datasets_dir: /runpod-volume/datasets/fineweb10B_sp12288
+  distributed: True
+  ema_decay: 0.9965
+  embed_bits: 7
+  embed_clip_sigmas: 20.0
+  embed_lr: 0.6
+  embed_wd: 0.095
+  embedding_dim: 512
+  enable_looping_at: 0.35
+  eval_seq_len: 2048
+  eval_stride: 64
+  gate_window: 12
+  gptq_calibration_batches: 16
+  gptq_reserve_seconds: 8.0
+  grad_accum_steps: 8
+  grad_clip_norm: 0.3
+  hadamard_rotate: True
+  head_lr: 0.008
+  is_main_process: True
+  iterations: 50
+  ln_scale: True
+  local_rank: 0
+  logfile: logs/run_cbf7a1.txt
+  logit_softcap: 30.0
+  loop_end: 5
+  loop_start: 3
+  lqer_asym_enabled: True
+  lqer_asym_group: 64
+  lqer_enabled: True
+  lqer_factor_bits: 4
+  lqer_rank: 4
+  lqer_top_k: 3
+  matrix_bits: 5
+  matrix_bits_kv: 6
+  matrix_bits_mlp_fc: 6
+  matrix_bits_mlp_proj: 0
+  matrix_clip_sigmas: 12.85
+  matrix_lr: 0.022
+  max_wallclock_seconds: 300.0
+  min_lr: 0.1
+  mlp_mult: 4.0
+  model_dim: 512
+  model_path: final_model.pt
+  muon_backend_steps: 5
+  muon_beta2: 0.95
+  muon_momentum: 0.99
+  muon_momentum_warmup_start: 0.92
+  muon_momentum_warmup_steps: 1500
+  muon_row_normalize: True
+  muon_wd: 0.095
+  num_heads: 8
+  num_kv_heads: 4
+  num_layers: 12
+  num_loops: 2
+  parallel_residual_start: 7
+  profile_steps: 0
+  qk_gain_init: 5.25
+  quantized_model_path: final_model.int6.ptz
+  rank: 0
+  rope_base: 10000.0
+  rope_dims: 16
+  rope_train_seq_len: 2048
+  run_id: run_cbf7a1
+  scalar_lr: 0.02
+  seed: 1337
+  skip_gates_enabled: True
+  sliding_window_enabled: True
+  smear_gate_enabled: True
+  tie_embeddings: True
+  tied_embed_init_std: 0.005
+  tied_embed_lr: 0.03
+  tokenizer_path: /runpod-volume/tokenizers/fineweb_12288_bpe.model
+  train_batch_tokens: 131072
+  train_files: /runpod-volume/datasets/fineweb10B_sp12288/fineweb_train_*.bin
+  train_log_every: 5
+  train_seq_len: 2048
+  val_batch_tokens: 524288
+  val_files: /runpod-volume/datasets/fineweb10B_sp12288/fineweb_val_*.bin
+  val_loss_every: 25
+  vocab_size: 12288
+  warmdown_frac: 0.3
+  warmup_steps: 20
+  world_size: 1
+  xsa_last_n: 11
+====================================================================================================
+Running Python 3.12.3 (main, Nov  6 2025, 13:44:16) [GCC 13.3.0]
+Running PyTorch 2.9.1+cu128
+Thu Apr 30 17:46:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:AB:00.0 Off |                    0 |
+| N/A   31C    P0            118W /  700W |    1183MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A             245      C   /usr/local/bin/python                  1174MiB |
++-----------------------------------------------------------------------------------------+
+
+====================================================================================================
+train_shards: 80
+val_tokens: 38348800
+model_params:40928365
+gptq:reserving 8s, effective=292000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 3, 4, 5] decoder:[3, 4, 5, 6, 7, 8, 9, 10, 11]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50 val_loss: 9.4115 val_bpb: 3.4465
+1/50 train_loss: 9.4117 train_time: 0.0m tok/s: 556713
+2/50 train_loss: 12.9328 train_time: 0.0m tok/s: 582734
+3/50 train_loss: 12.9380 train_time: 0.0m tok/s: 594050
+4/50 train_loss: 11.8014 train_time: 0.0m tok/s: 599720
+5/50 train_loss: 10.5672 train_time: 0.0m tok/s: 601685
+10/50 train_loss: 7.4695 train_time: 0.0m tok/s: 614810
+15/50 train_loss: 6.9978 train_time: 0.1m tok/s: 617763
+20/50 train_loss: 6.6716 train_time: 0.1m tok/s: 620987
+25/50 train_loss: 6.2902 train_time: 0.1m tok/s: 621995
+25/50 val_loss: 6.2386 val_bpb: 2.2846
+30/50 train_loss: 6.0187 train_time: 0.1m tok/s: 630506
+35/50 train_loss: 5.8660 train_time: 0.1m tok/s: 636311
+40/50 train_loss: 5.7963 train_time: 0.1m tok/s: 643527
+45/50 train_loss: 5.6834 train_time: 0.2m tok/s: 648024
+50/50 train_loss: 5.5454 train_time: 0.2m tok/s: 652717
+50/50 val_loss: 5.6156 val_bpb: 2.0565
+peak memory allocated: 7569 MiB reserved: 9466 MiB
+ema:applying EMA weights (decay=0.9965)
+pre-quantization post-ema val_loss:7.80707036 val_bpb:2.85901022 eval_time:16672ms
+Serialized model: 151176337 bytes
+Code size: 65086 bytes
+GPTQ:collecting Hessians from calibration data...
+GPTQ:collected 73 Hessians in 1.1s
+Quantized weights:
+  gptq (int5) +hadamard: blocks.attn.c_q.weight, blocks.attn.proj.weight, blocks.mlp.proj.weight
+  gptq (int5) +hadamard+lqer_asym: blocks.attn.c_q.weight
+  gptq (int6) +hadamard: blocks.attn.c_k.weight, blocks.attn.c_v.weight, blocks.mlp.fc.weight
+  gptq (int7): tok_emb.weight
+  passthrough (float16): blocks.attn.q_gain, blocks.attn_scale, blocks.mlp_scale, blocks.resid_mix, skip_gates, skip_weights, smear_gate.weight, smear_lambda
+Serialized model quantized+brotli: 15326123 bytes
+Total submission size quantized+brotli: 15391209 bytes
+quantized val_loss:7.83456172 val_bpb:2.86907777 eval_time:57724ms
+quantized_sliding_window:skipped quick_probe=1
+experiment_logged:run_cbf7a1

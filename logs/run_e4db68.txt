@@ -1,0 +1,859 @@
+====================================================================================================
+Hyperparameters:
+  adam_eps: 1e-08
+  adam_wd: 0.02
+  beta1: 0.9
+  beta2: 0.99
+  compressor: brotli
+  cuda_graphs: True
+  data_dir: /tmp/parameter-golf/data
+  datasets_dir: /tmp/parameter-golf/data/datasets/fineweb10B_sp12288
+  distributed: True
+  ema_decay: 0.9965
+  embed_bits: 7
+  embed_clip_sigmas: 14.0
+  embed_lr: 0.6
+  embed_wd: 0.095
+  embedding_dim: 512
+  enable_looping_at: 0.35
+  eval_seq_len: 2048
+  eval_stride: 64
+  fused_ce: True
+  gate_window: 12
+  global_ttt_batch_seqs: 32
+  global_ttt_chunk_tokens: 32768
+  global_ttt_epochs: 1
+  global_ttt_grad_clip: 1.0
+  global_ttt_lr: 0.001
+  global_ttt_momentum: 0.9
+  global_ttt_respect_doc_boundaries: True
+  global_ttt_warmup_chunks: 0
+  global_ttt_warmup_start_lr: 0.0
+  gptq_calibration_batches: 16
+  gptq_reserve_seconds: 4.0
+  grad_accum_steps: 1
+  grad_clip_norm: 0.3
+  hadamard_rotate: True
+  head_lr: 0.008
+  is_main_process: True
+  iterations: 20000
+  ln_scale: True
+  local_rank: 0
+  logfile: logs/run_e4db68.txt
+  logit_softcap: 30.0
+  loop_end: 5
+  loop_start: 3
+  lqer_asym_enabled: True
+  lqer_asym_group: 64
+  lqer_enabled: True
+  lqer_factor_bits: 4
+  lqer_rank: 4
+  lqer_top_k: 3
+  matrix_bits: 5
+  matrix_bits_kv: 6
+  matrix_bits_mlp_fc: 6
+  matrix_bits_mlp_proj: 0
+  matrix_clip_sigmas: 12.85
+  matrix_lr: 0.026
+  max_wallclock_seconds: 600.0
+  min_lr: 0.1
+  mlp_mult: 4.0
+  model_dim: 512
+  model_path: final_model.pt
+  muon_backend_steps: 5
+  muon_beta2: 0.95
+  muon_momentum: 0.99
+  muon_momentum_warmup_start: 0.92
+  muon_momentum_warmup_steps: 1500
+  muon_row_normalize: True
+  muon_wd: 0.095
+  num_heads: 8
+  num_kv_heads: 4
+  num_layers: 12
+  num_loops: 2
+  parallel_residual_start: 7
+  phased_ttt_enabled: True
+  phased_ttt_num_phases: 3
+  phased_ttt_prefix_docs: 2500
+  profile_steps: 0
+  prores_enabled: False
+  prores_window: 0.5
+  qk_gain_init: 5.25
+  quantized_model_path: final_model.int6.ptz
+  rank: 0
+  rope_base: 10000.0
+  rope_dims: 16
+  rope_train_seq_len: 2048
+  run_id: run_e4db68
+  scalar_lr: 0.02
+  seed: 1337
+  skip_gates_enabled: True
+  sliding_window_enabled: True
+  smear_gate_enabled: True
+  text_transform: 
+  tie_embeddings: True
+  tied_embed_init_std: 0.005
+  tied_embed_lr: 0.03
+  tokenizer_path: /tmp/parameter-golf/data/tokenizers/fineweb_12288_bpe.model
+  train_batch_tokens: 786432
+  train_files: /tmp/parameter-golf/data/datasets/fineweb10B_sp12288/fineweb_train_*.bin
+  train_log_every: 500
+  train_seq_len: 2048
+  ttt_batch_size: 64
+  ttt_beta1: 0.0
+  ttt_beta2: 0.99
+  ttt_chunk_size: 48
+  ttt_chunk_tokens: 32768
+  ttt_enabled: False
+  ttt_epochs: 3
+  ttt_eval_batches: 
+  ttt_eval_seq_len: 2048
+  ttt_grad_steps: 1
+  ttt_k_lora: True
+  ttt_lora_alpha: 144
+  ttt_lora_lr: 0.0001
+  ttt_lora_rank: 80
+  ttt_lr: 0.005
+  ttt_mlp_lora: True
+  ttt_momentum: 0.9
+  ttt_o_lora: True
+  ttt_optimizer: adam
+  ttt_warm_start_a: True
+  ttt_weight_decay: 0.5
+  val_batch_tokens: 524288
+  val_doc_fraction: 1.0
+  val_files: /tmp/parameter-golf/data/datasets/fineweb10B_sp12288/fineweb_val_*.bin
+  val_loss_every: 4000
+  vocab_size: 12288
+  warmdown_frac: 0.85
+  warmup_steps: 20
+  world_size: 8
+  xsa_last_n: 11
+====================================================================================================
+Running Python 3.12.3 (main, Nov  6 2025, 13:44:16) [GCC 13.3.0]
+Running PyTorch 2.9.1+cu128
+Fri May  1 23:25:57 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.09             Driver Version: 580.126.09     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:19:00.0 Off |                    0 |
+| N/A   35C    P0            123W /  700W |    1521MiB /  81559MiB |      3%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H100 80GB HBM3          On  |   00000000:3B:00.0 Off |                    0 |
+| N/A   32C    P0            118W /  700W |    1521MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA H100 80GB HBM3          On  |   00000000:4C:00.0 Off |                    0 |
+| N/A   32C    P0            121W /  700W |    1521MiB /  81559MiB |      3%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA H100 80GB HBM3          On  |   00000000:5D:00.0 Off |                    0 |
+| N/A   33C    P0            118W /  700W |    1521MiB /  81559MiB |      1%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA H100 80GB HBM3          On  |   00000000:9B:00.0 Off |                    0 |
+| N/A   37C    P0            124W /  700W |    1521MiB /  81559MiB |      2%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA H100 80GB HBM3          On  |   00000000:BB:00.0 Off |                    0 |
+| N/A   34C    P0            116W /  700W |    1521MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA H100 80GB HBM3          On  |   00000000:CB:00.0 Off |                    0 |
+| N/A   35C    P0            122W /  700W |    1521MiB /  81559MiB |      2%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA H100 80GB HBM3          On  |   00000000:DB:00.0 Off |                    0 |
+| N/A   33C    P0            116W /  700W |    1521MiB /  81559MiB |      1%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+====================================================================================================
+train_shards: 80
+val_tokens: 38400000
+model_params:40928365
+gptq:reserving 4s, effective=596000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 3, 4, 5] decoder:[3, 4, 5, 6, 7, 8, 9, 10, 11]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/20000 val_loss: 9.4113 val_bpb: 3.4510
+1/20000 train_loss: 9.4110 train_time: 0.0m tok/s: 6853009
+2/20000 train_loss: 12.4113 train_time: 0.0m tok/s: 7151353
+3/20000 train_loss: 11.4567 train_time: 0.0m tok/s: 7182634
+4/20000 train_loss: 10.0415 train_time: 0.0m tok/s: 7184782
+5/20000 train_loss: 8.9549 train_time: 0.0m tok/s: 7181347
+500/20000 train_loss: 3.5340 train_time: 0.9m tok/s: 7074150
+1000/20000 train_loss: 3.3632 train_time: 1.9m tok/s: 7049524
+1500/20000 train_loss: 3.2759 train_time: 2.8m tok/s: 7043031
+layer_loop:enabled step:1869 frac:0.350 encoder:[0, 1, 2, 3, 4, 5, 3, 4, 5] decoder:[3, 4, 5, 6, 7, 8, 9, 10, 11]
+2000/20000 train_loss: 3.2518 train_time: 3.8m tok/s: 6852985
+2500/20000 train_loss: 2.9980 train_time: 5.2m tok/s: 6359417
+3000/20000 train_loss: 3.0975 train_time: 6.5m tok/s: 6068907
+3500/20000 train_loss: 2.9990 train_time: 7.8m tok/s: 5877490
+4000/20000 train_loss: 3.0316 train_time: 9.1m tok/s: 5742017
+4000/20000 val_loss: 2.9762 val_bpb: 1.0914
+4304/20000 val_loss: 2.9628 val_bpb: 1.0864
+stopping_early: wallclock_cap train_time: 596057ms step: 4304/20000
+peak memory allocated: 43930 MiB reserved: 44384 MiB
+ema:applying EMA weights (decay=0.9965)
+pre-quantization post-ema val_loss:2.93853777 val_bpb:1.07753373 eval_time:8504ms
+Serialized model: 151176337 bytes
+Code size: 124148 bytes
+GPTQ:collecting Hessians from calibration data...
+GPTQ:collected 73 Hessians in 3.7s
+Quantized weights:
+  gptq (int5) +hadamard: blocks.attn.c_q.weight, blocks.attn.proj.weight, blocks.mlp.proj.weight
+  gptq (int5) +hadamard+lqer_asym: blocks.attn.proj.weight, blocks.mlp.proj.weight
+  gptq (int6) +hadamard: blocks.attn.c_k.weight, blocks.attn.c_v.weight, blocks.mlp.fc.weight
+  gptq (int7)+lqer_asym: tok_emb.weight
+  passthrough (float16): blocks.attn.q_gain, blocks.attn_scale, blocks.mlp_scale, blocks.resid_mix, skip_gates, skip_weights, smear_gate.weight, smear_lambda
+Serialized model quantized+brotli: 15742332 bytes
+Total submission size quantized+brotli: 15866480 bytes
+quantized val_loss:3.00587405 val_bpb:1.10222530 eval_time:47641ms
+quantized_sliding_window val_loss:2.96332395 val_bpb:1.08662259 eval_time:134420ms
+ttt_lora:warming up compile (random tokens, no val data)
+ttt_lora:compile warmup done (152.4s)
+ttt_phased: total_docs:50000 prefix_docs:2500 suffix_docs:47500 num_phases:3 boundaries:[833, 1666, 2500]
+ttp: b781/782 bl:2.7269 bb:1.0674 rl:2.7269 rb:1.0674 dl:13796-25043 gd:0
+ttpp: phase:1/3 pd:1296 gd:833 t:210.6s
+tttg: c1/105 lr:0.001000 t:0.3s
+tttg: c2/105 lr:0.001000 t:0.4s
+tttg: c3/105 lr:0.000999 t:0.4s
+tttg: c4/105 lr:0.000998 t:0.5s
+tttg: c5/105 lr:0.000996 t:0.6s
+tttg: c6/105 lr:0.000994 t:0.7s
+tttg: c7/105 lr:0.000992 t:0.8s
+tttg: c8/105 lr:0.000989 t:0.8s
+tttg: c9/105 lr:0.000985 t:0.9s
+tttg: c10/105 lr:0.000982 t:1.0s
+tttg: c11/105 lr:0.000977 t:1.1s
+tttg: c12/105 lr:0.000973 t:1.1s
+tttg: c13/105 lr:0.000968 t:1.2s
+tttg: c14/105 lr:0.000962 t:1.3s
+tttg: c15/105 lr:0.000956 t:1.4s
+tttg: c16/105 lr:0.000950 t:1.4s
+tttg: c17/105 lr:0.000943 t:1.5s
+tttg: c18/105 lr:0.000936 t:1.6s
+tttg: c19/105 lr:0.000928 t:1.7s
+tttg: c20/105 lr:0.000920 t:1.7s
+tttg: c21/105 lr:0.000911 t:1.8s
+tttg: c22/105 lr:0.000903 t:1.9s
+tttg: c23/105 lr:0.000894 t:2.0s
+tttg: c24/105 lr:0.000884 t:2.1s
+tttg: c25/105 lr:0.000874 t:2.1s
+tttg: c26/105 lr:0.000864 t:2.2s
+tttg: c27/105 lr:0.000854 t:2.3s
+tttg: c28/105 lr:0.000843 t:2.4s
+tttg: c29/105 lr:0.000832 t:2.4s
+tttg: c30/105 lr:0.000820 t:2.5s
+tttg: c31/105 lr:0.000808 t:2.6s
+tttg: c32/105 lr:0.000796 t:2.7s
+tttg: c33/105 lr:0.000784 t:2.7s
+tttg: c34/105 lr:0.000771 t:2.8s
+tttg: c35/105 lr:0.000759 t:2.9s
+tttg: c36/105 lr:0.000746 t:3.0s
+tttg: c37/105 lr:0.000732 t:3.0s
+tttg: c38/105 lr:0.000719 t:3.1s
+tttg: c39/105 lr:0.000705 t:3.2s
+tttg: c40/105 lr:0.000691 t:3.3s
+tttg: c41/105 lr:0.000677 t:3.4s
+tttg: c42/105 lr:0.000663 t:3.4s
+tttg: c43/105 lr:0.000649 t:3.5s
+tttg: c44/105 lr:0.000634 t:3.6s
+tttg: c45/105 lr:0.000620 t:3.7s
+tttg: c46/105 lr:0.000605 t:3.7s
+tttg: c47/105 lr:0.000590 t:3.8s
+tttg: c48/105 lr:0.000575 t:3.9s
+tttg: c49/105 lr:0.000560 t:4.0s
+tttg: c50/105 lr:0.000545 t:4.0s
+tttg: c51/105 lr:0.000530 t:4.1s
+tttg: c52/105 lr:0.000515 t:4.2s
+tttg: c53/105 lr:0.000500 t:4.3s
+tttg: c54/105 lr:0.000485 t:4.3s
+tttg: c55/105 lr:0.000470 t:4.4s
+tttg: c56/105 lr:0.000455 t:4.5s
+tttg: c57/105 lr:0.000440 t:4.6s
+tttg: c58/105 lr:0.000425 t:4.6s
+tttg: c59/105 lr:0.000410 t:4.7s
+tttg: c60/105 lr:0.000395 t:4.8s
+tttg: c61/105 lr:0.000380 t:4.9s
+tttg: c62/105 lr:0.000366 t:5.0s
+tttg: c63/105 lr:0.000351 t:5.0s
+tttg: c64/105 lr:0.000337 t:5.1s
+tttg: c65/105 lr:0.000323 t:5.2s
+tttg: c66/105 lr:0.000309 t:5.3s
+tttg: c67/105 lr:0.000295 t:5.3s
+tttg: c68/105 lr:0.000281 t:5.4s
+tttg: c69/105 lr:0.000268 t:5.5s
+tttg: c70/105 lr:0.000254 t:5.6s
+tttg: c71/105 lr:0.000241 t:5.6s
+tttg: c72/105 lr:0.000229 t:5.7s
+tttg: c73/105 lr:0.000216 t:5.8s
+tttg: c74/105 lr:0.000204 t:5.9s
+tttg: c75/105 lr:0.000192 t:5.9s
+tttg: c76/105 lr:0.000180 t:6.0s
+tttg: c77/105 lr:0.000168 t:6.1s
+tttg: c78/105 lr:0.000157 t:6.2s
+tttg: c79/105 lr:0.000146 t:6.2s
+tttg: c80/105 lr:0.000136 t:6.3s
+tttg: c81/105 lr:0.000126 t:6.4s
+tttg: c82/105 lr:0.000116 t:6.5s
+tttg: c83/105 lr:0.000106 t:6.6s
+tttg: c84/105 lr:0.000097 t:6.6s
+tttg: c85/105 lr:0.000089 t:6.7s
+tttg: c86/105 lr:0.000080 t:6.8s
+tttg: c87/105 lr:0.000072 t:6.9s
+tttg: c88/105 lr:0.000064 t:6.9s
+tttg: c89/105 lr:0.000057 t:7.0s
+tttg: c90/105 lr:0.000050 t:7.1s
+tttg: c91/105 lr:0.000044 t:7.2s
+tttg: c92/105 lr:0.000038 t:7.2s
+tttg: c93/105 lr:0.000032 t:7.3s
+tttg: c94/105 lr:0.000027 t:7.4s
+tttg: c95/105 lr:0.000023 t:7.5s
+tttg: c96/105 lr:0.000018 t:7.6s
+tttg: c97/105 lr:0.000015 t:7.6s
+tttg: c98/105 lr:0.000011 t:7.7s
+tttg: c99/105 lr:0.000008 t:7.8s
+tttg: c100/105 lr:0.000006 t:7.9s
+tttg: c101/105 lr:0.000004 t:7.9s
+tttg: c102/105 lr:0.000002 t:8.0s
+tttg: c103/105 lr:0.000001 t:8.1s
+tttg: c104/105 lr:0.000000 t:8.2s
+ttpr: phase:1/3 t:221.2s
+ttp: b756/782 bl:2.9812 bb:1.0900 rl:2.7618 rb:1.0707 dl:2824-2875 gd:0
+ttp: b751/782 bl:2.9726 bb:1.0894 rl:2.7851 rb:1.0729 dl:2554-2595 gd:0
+ttpp: phase:2/3 pd:2128 gd:1666 t:239.8s
+tttg: c1/177 lr:0.001000 t:0.1s
+tttg: c2/177 lr:0.001000 t:0.2s
+tttg: c3/177 lr:0.001000 t:0.2s
+tttg: c4/177 lr:0.000999 t:0.3s
+tttg: c5/177 lr:0.000999 t:0.4s
+tttg: c6/177 lr:0.000998 t:0.5s
+tttg: c7/177 lr:0.000997 t:0.6s
+tttg: c8/177 lr:0.000996 t:0.6s
+tttg: c9/177 lr:0.000995 t:0.7s
+tttg: c10/177 lr:0.000994 t:0.8s
+tttg: c11/177 lr:0.000992 t:0.9s
+tttg: c12/177 lr:0.000990 t:0.9s
+tttg: c13/177 lr:0.000989 t:1.0s
+tttg: c14/177 lr:0.000987 t:1.1s
+tttg: c15/177 lr:0.000984 t:1.2s
+tttg: c16/177 lr:0.000982 t:1.2s
+tttg: c17/177 lr:0.000980 t:1.3s
+tttg: c18/177 lr:0.000977 t:1.4s
+tttg: c19/177 lr:0.000974 t:1.5s
+tttg: c20/177 lr:0.000972 t:1.5s
+tttg: c21/177 lr:0.000968 t:1.6s
+tttg: c22/177 lr:0.000965 t:1.7s
+tttg: c23/177 lr:0.000962 t:1.8s
+tttg: c24/177 lr:0.000958 t:1.8s
+tttg: c25/177 lr:0.000955 t:1.9s
+tttg: c26/177 lr:0.000951 t:2.0s
+tttg: c27/177 lr:0.000947 t:2.1s
+tttg: c28/177 lr:0.000943 t:2.1s
+tttg: c29/177 lr:0.000939 t:2.2s
+tttg: c30/177 lr:0.000934 t:2.3s
+tttg: c31/177 lr:0.000930 t:2.4s
+tttg: c32/177 lr:0.000925 t:2.4s
+tttg: c33/177 lr:0.000921 t:2.5s
+tttg: c34/177 lr:0.000916 t:2.6s
+tttg: c35/177 lr:0.000911 t:2.7s
+tttg: c36/177 lr:0.000906 t:2.7s
+tttg: c37/177 lr:0.000900 t:2.8s
+tttg: c38/177 lr:0.000895 t:2.9s
+tttg: c39/177 lr:0.000889 t:3.0s
+tttg: c40/177 lr:0.000884 t:3.0s
+tttg: c41/177 lr:0.000878 t:3.1s
+tttg: c42/177 lr:0.000872 t:3.2s
+tttg: c43/177 lr:0.000866 t:3.3s
+tttg: c44/177 lr:0.000860 t:3.3s
+tttg: c45/177 lr:0.000854 t:3.4s
+tttg: c46/177 lr:0.000847 t:3.5s
+tttg: c47/177 lr:0.000841 t:3.6s
+tttg: c48/177 lr:0.000834 t:3.7s
+tttg: c49/177 lr:0.000827 t:3.7s
+tttg: c50/177 lr:0.000821 t:3.8s
+tttg: c51/177 lr:0.000814 t:3.9s
+tttg: c52/177 lr:0.000807 t:4.0s
+tttg: c53/177 lr:0.000800 t:4.0s
+tttg: c54/177 lr:0.000792 t:4.1s
+tttg: c55/177 lr:0.000785 t:4.2s
+tttg: c56/177 lr:0.000778 t:4.3s
+tttg: c57/177 lr:0.000770 t:4.3s
+tttg: c58/177 lr:0.000763 t:4.4s
+tttg: c59/177 lr:0.000755 t:4.5s
+tttg: c60/177 lr:0.000747 t:4.6s
+tttg: c61/177 lr:0.000740 t:4.6s
+tttg: c62/177 lr:0.000732 t:4.7s
+tttg: c63/177 lr:0.000724 t:4.8s
+tttg: c64/177 lr:0.000716 t:4.9s
+tttg: c65/177 lr:0.000708 t:4.9s
+tttg: c66/177 lr:0.000700 t:5.0s
+tttg: c67/177 lr:0.000691 t:5.1s
+tttg: c68/177 lr:0.000683 t:5.2s
+tttg: c69/177 lr:0.000675 t:5.2s
+tttg: c70/177 lr:0.000666 t:5.3s
+tttg: c71/177 lr:0.000658 t:5.4s
+tttg: c72/177 lr:0.000649 t:5.5s
+tttg: c73/177 lr:0.000641 t:5.6s
+tttg: c74/177 lr:0.000632 t:5.6s
+tttg: c75/177 lr:0.000624 t:5.7s
+tttg: c76/177 lr:0.000615 t:5.8s
+tttg: c77/177 lr:0.000606 t:5.9s
+tttg: c78/177 lr:0.000598 t:5.9s
+tttg: c79/177 lr:0.000589 t:6.0s
+tttg: c80/177 lr:0.000580 t:6.1s
+tttg: c81/177 lr:0.000571 t:6.2s
+tttg: c82/177 lr:0.000562 t:6.2s
+tttg: c83/177 lr:0.000553 t:6.3s
+tttg: c84/177 lr:0.000545 t:6.4s
+tttg: c85/177 lr:0.000536 t:6.5s
+tttg: c86/177 lr:0.000527 t:6.5s
+tttg: c87/177 lr:0.000518 t:6.6s
+tttg: c88/177 lr:0.000509 t:6.7s
+tttg: c89/177 lr:0.000500 t:6.8s
+tttg: c90/177 lr:0.000491 t:6.8s
+tttg: c91/177 lr:0.000482 t:6.9s
+tttg: c92/177 lr:0.000473 t:7.0s
+tttg: c93/177 lr:0.000464 t:7.1s
+tttg: c94/177 lr:0.000455 t:7.1s
+tttg: c95/177 lr:0.000447 t:7.2s
+tttg: c96/177 lr:0.000438 t:7.3s
+tttg: c97/177 lr:0.000429 t:7.4s
+tttg: c98/177 lr:0.000420 t:7.4s
+tttg: c99/177 lr:0.000411 t:7.5s
+tttg: c100/177 lr:0.000402 t:7.6s
+tttg: c101/177 lr:0.000394 t:7.7s
+tttg: c102/177 lr:0.000385 t:7.7s
+tttg: c103/177 lr:0.000376 t:7.8s
+tttg: c104/177 lr:0.000368 t:7.9s
+tttg: c105/177 lr:0.000359 t:8.0s
+tttg: c106/177 lr:0.000351 t:8.0s
+tttg: c107/177 lr:0.000342 t:8.1s
+tttg: c108/177 lr:0.000334 t:8.2s
+tttg: c109/177 lr:0.000325 t:8.3s
+tttg: c110/177 lr:0.000317 t:8.3s
+tttg: c111/177 lr:0.000309 t:8.4s
+tttg: c112/177 lr:0.000300 t:8.5s
+tttg: c113/177 lr:0.000292 t:8.6s
+tttg: c114/177 lr:0.000284 t:8.7s
+tttg: c115/177 lr:0.000276 t:8.7s
+tttg: c116/177 lr:0.000268 t:8.8s
+tttg: c117/177 lr:0.000260 t:8.9s
+tttg: c118/177 lr:0.000253 t:9.0s
+tttg: c119/177 lr:0.000245 t:9.0s
+tttg: c120/177 lr:0.000237 t:9.1s
+tttg: c121/177 lr:0.000230 t:9.2s
+tttg: c122/177 lr:0.000222 t:9.3s
+tttg: c123/177 lr:0.000215 t:9.3s
+tttg: c124/177 lr:0.000208 t:9.4s
+tttg: c125/177 lr:0.000200 t:9.5s
+tttg: c126/177 lr:0.000193 t:9.6s
+tttg: c127/177 lr:0.000186 t:9.6s
+tttg: c128/177 lr:0.000179 t:9.7s
+tttg: c129/177 lr:0.000173 t:9.8s
+tttg: c130/177 lr:0.000166 t:9.9s
+tttg: c131/177 lr:0.000159 t:9.9s
+tttg: c132/177 lr:0.000153 t:10.0s
+tttg: c133/177 lr:0.000146 t:10.1s
+tttg: c134/177 lr:0.000140 t:10.2s
+tttg: c135/177 lr:0.000134 t:10.3s
+tttg: c136/177 lr:0.000128 t:10.3s
+tttg: c137/177 lr:0.000122 t:10.4s
+tttg: c138/177 lr:0.000116 t:10.5s
+tttg: c139/177 lr:0.000111 t:10.6s
+tttg: c140/177 lr:0.000105 t:10.6s
+tttg: c141/177 lr:0.000100 t:10.7s
+tttg: c142/177 lr:0.000094 t:10.8s
+tttg: c143/177 lr:0.000089 t:10.9s
+tttg: c144/177 lr:0.000084 t:10.9s
+tttg: c145/177 lr:0.000079 t:11.0s
+tttg: c146/177 lr:0.000075 t:11.1s
+tttg: c147/177 lr:0.000070 t:11.2s
+tttg: c148/177 lr:0.000066 t:11.2s
+tttg: c149/177 lr:0.000061 t:11.3s
+tttg: c150/177 lr:0.000057 t:11.4s
+tttg: c151/177 lr:0.000053 t:11.5s
+tttg: c152/177 lr:0.000049 t:11.6s
+tttg: c153/177 lr:0.000045 t:11.6s
+tttg: c154/177 lr:0.000042 t:11.7s
+tttg: c155/177 lr:0.000038 t:11.8s
+tttg: c156/177 lr:0.000035 t:11.9s
+tttg: c157/177 lr:0.000032 t:11.9s
+tttg: c158/177 lr:0.000028 t:12.0s
+tttg: c159/177 lr:0.000026 t:12.1s
+tttg: c160/177 lr:0.000023 t:12.2s
+tttg: c161/177 lr:0.000020 t:12.2s
+tttg: c162/177 lr:0.000018 t:12.3s
+tttg: c163/177 lr:0.000016 t:12.4s
+tttg: c164/177 lr:0.000013 t:12.5s
+tttg: c165/177 lr:0.000011 t:12.6s
+tttg: c166/177 lr:0.000010 t:12.6s
+tttg: c167/177 lr:0.000008 t:12.7s
+tttg: c168/177 lr:0.000006 t:12.8s
+tttg: c169/177 lr:0.000005 t:12.9s
+tttg: c170/177 lr:0.000004 t:12.9s
+tttg: c171/177 lr:0.000003 t:13.0s
+tttg: c172/177 lr:0.000002 t:13.1s
+tttg: c173/177 lr:0.000001 t:13.2s
+tttg: c174/177 lr:0.000001 t:13.2s
+tttg: c175/177 lr:0.000000 t:13.3s
+tttg: c176/177 lr:0.000000 t:13.4s
+ttpr: phase:2/3 t:255.5s
+ttp: b748/782 bl:2.9508 bb:1.0755 rl:2.8007 rb:1.0731 dl:2408-2456 gd:0
+ttpp: phase:3/3 pd:2960 gd:2500 t:268.1s
+tttg: c1/234 lr:0.001000 t:0.1s
+tttg: c2/234 lr:0.001000 t:0.2s
+tttg: c3/234 lr:0.001000 t:0.2s
+tttg: c4/234 lr:0.001000 t:0.3s
+tttg: c5/234 lr:0.000999 t:0.4s
+tttg: c6/234 lr:0.000999 t:0.5s
+tttg: c7/234 lr:0.000998 t:0.5s
+tttg: c8/234 lr:0.000998 t:0.6s
+tttg: c9/234 lr:0.000997 t:0.7s
+tttg: c10/234 lr:0.000996 t:0.8s
+tttg: c11/234 lr:0.000995 t:0.8s
+tttg: c12/234 lr:0.000995 t:0.9s
+tttg: c13/234 lr:0.000993 t:1.0s
+tttg: c14/234 lr:0.000992 t:1.1s
+tttg: c15/234 lr:0.000991 t:1.1s
+tttg: c16/234 lr:0.000990 t:1.2s
+tttg: c17/234 lr:0.000988 t:1.3s
+tttg: c18/234 lr:0.000987 t:1.4s
+tttg: c19/234 lr:0.000985 t:1.4s
+tttg: c20/234 lr:0.000984 t:1.5s
+tttg: c21/234 lr:0.000982 t:1.6s
+tttg: c22/234 lr:0.000980 t:1.7s
+tttg: c23/234 lr:0.000978 t:1.8s
+tttg: c24/234 lr:0.000976 t:1.8s
+tttg: c25/234 lr:0.000974 t:1.9s
+tttg: c26/234 lr:0.000972 t:2.0s
+tttg: c27/234 lr:0.000970 t:2.1s
+tttg: c28/234 lr:0.000967 t:2.1s
+tttg: c29/234 lr:0.000965 t:2.2s
+tttg: c30/234 lr:0.000962 t:2.3s
+tttg: c31/234 lr:0.000960 t:2.4s
+tttg: c32/234 lr:0.000957 t:2.4s
+tttg: c33/234 lr:0.000954 t:2.5s
+tttg: c34/234 lr:0.000951 t:2.6s
+tttg: c35/234 lr:0.000948 t:2.7s
+tttg: c36/234 lr:0.000945 t:2.7s
+tttg: c37/234 lr:0.000942 t:2.8s
+tttg: c38/234 lr:0.000939 t:2.9s
+tttg: c39/234 lr:0.000936 t:3.0s
+tttg: c40/234 lr:0.000932 t:3.0s
+tttg: c41/234 lr:0.000929 t:3.1s
+tttg: c42/234 lr:0.000926 t:3.2s
+tttg: c43/234 lr:0.000922 t:3.3s
+tttg: c44/234 lr:0.000918 t:3.3s
+tttg: c45/234 lr:0.000915 t:3.4s
+tttg: c46/234 lr:0.000911 t:3.5s
+tttg: c47/234 lr:0.000907 t:3.6s
+tttg: c48/234 lr:0.000903 t:3.6s
+tttg: c49/234 lr:0.000899 t:3.7s
+tttg: c50/234 lr:0.000895 t:3.8s
+tttg: c51/234 lr:0.000891 t:3.9s
+tttg: c52/234 lr:0.000886 t:3.9s
+tttg: c53/234 lr:0.000882 t:4.0s
+tttg: c54/234 lr:0.000878 t:4.1s
+tttg: c55/234 lr:0.000873 t:4.2s
+tttg: c56/234 lr:0.000869 t:4.3s
+tttg: c57/234 lr:0.000864 t:4.3s
+tttg: c58/234 lr:0.000859 t:4.4s
+tttg: c59/234 lr:0.000855 t:4.5s
+tttg: c60/234 lr:0.000850 t:4.6s
+tttg: c61/234 lr:0.000845 t:4.6s
+tttg: c62/234 lr:0.000840 t:4.7s
+tttg: c63/234 lr:0.000835 t:4.8s
+tttg: c64/234 lr:0.000830 t:4.9s
+tttg: c65/234 lr:0.000825 t:4.9s
+tttg: c66/234 lr:0.000820 t:5.0s
+tttg: c67/234 lr:0.000815 t:5.1s
+tttg: c68/234 lr:0.000809 t:5.2s
+tttg: c69/234 lr:0.000804 t:5.2s
+tttg: c70/234 lr:0.000799 t:5.3s
+tttg: c71/234 lr:0.000793 t:5.4s
+tttg: c72/234 lr:0.000788 t:5.5s
+tttg: c73/234 lr:0.000782 t:5.5s
+tttg: c74/234 lr:0.000777 t:5.6s
+tttg: c75/234 lr:0.000771 t:5.7s
+tttg: c76/234 lr:0.000765 t:5.8s
+tttg: c77/234 lr:0.000760 t:5.9s
+tttg: c78/234 lr:0.000754 t:5.9s
+tttg: c79/234 lr:0.000748 t:6.0s
+tttg: c80/234 lr:0.000742 t:6.1s
+tttg: c81/234 lr:0.000736 t:6.2s
+tttg: c82/234 lr:0.000730 t:6.2s
+tttg: c83/234 lr:0.000724 t:6.3s
+tttg: c84/234 lr:0.000718 t:6.4s
+tttg: c85/234 lr:0.000712 t:6.5s
+tttg: c86/234 lr:0.000706 t:6.6s
+tttg: c87/234 lr:0.000700 t:6.6s
+tttg: c88/234 lr:0.000694 t:6.7s
+tttg: c89/234 lr:0.000687 t:6.8s
+tttg: c90/234 lr:0.000681 t:6.9s
+tttg: c91/234 lr:0.000675 t:6.9s
+tttg: c92/234 lr:0.000669 t:7.0s
+tttg: c93/234 lr:0.000662 t:7.1s
+tttg: c94/234 lr:0.000656 t:7.2s
+tttg: c95/234 lr:0.000649 t:7.2s
+tttg: c96/234 lr:0.000643 t:7.3s
+tttg: c97/234 lr:0.000636 t:7.4s
+tttg: c98/234 lr:0.000630 t:7.5s
+tttg: c99/234 lr:0.000623 t:7.5s
+tttg: c100/234 lr:0.000617 t:7.6s
+tttg: c101/234 lr:0.000610 t:7.7s
+tttg: c102/234 lr:0.000604 t:7.8s
+tttg: c103/234 lr:0.000597 t:7.8s
+tttg: c104/234 lr:0.000591 t:7.9s
+tttg: c105/234 lr:0.000584 t:8.0s
+tttg: c106/234 lr:0.000577 t:8.1s
+tttg: c107/234 lr:0.000571 t:8.2s
+tttg: c108/234 lr:0.000564 t:8.2s
+tttg: c109/234 lr:0.000557 t:8.3s
+tttg: c110/234 lr:0.000550 t:8.4s
+tttg: c111/234 lr:0.000544 t:8.5s
+tttg: c112/234 lr:0.000537 t:8.5s
+tttg: c113/234 lr:0.000530 t:8.6s
+tttg: c114/234 lr:0.000524 t:8.7s
+tttg: c115/234 lr:0.000517 t:8.8s
+tttg: c116/234 lr:0.000510 t:8.8s
+tttg: c117/234 lr:0.000503 t:8.9s
+tttg: c118/234 lr:0.000497 t:9.0s
+tttg: c119/234 lr:0.000490 t:9.1s
+tttg: c120/234 lr:0.000483 t:9.2s
+tttg: c121/234 lr:0.000476 t:9.2s
+tttg: c122/234 lr:0.000470 t:9.3s
+tttg: c123/234 lr:0.000463 t:9.4s
+tttg: c124/234 lr:0.000456 t:9.5s
+tttg: c125/234 lr:0.000450 t:9.5s
+tttg: c126/234 lr:0.000443 t:9.6s
+tttg: c127/234 lr:0.000436 t:9.7s
+tttg: c128/234 lr:0.000429 t:9.8s
+tttg: c129/234 lr:0.000423 t:9.8s
+tttg: c130/234 lr:0.000416 t:9.9s
+tttg: c131/234 lr:0.000409 t:10.0s
+tttg: c132/234 lr:0.000403 t:10.1s
+tttg: c133/234 lr:0.000396 t:10.1s
+tttg: c134/234 lr:0.000390 t:10.2s
+tttg: c135/234 lr:0.000383 t:10.3s
+tttg: c136/234 lr:0.000377 t:10.4s
+tttg: c137/234 lr:0.000370 t:10.4s
+tttg: c138/234 lr:0.000364 t:10.5s
+tttg: c139/234 lr:0.000357 t:10.6s
+tttg: c140/234 lr:0.000351 t:10.7s
+tttg: c141/234 lr:0.000344 t:10.7s
+tttg: c142/234 lr:0.000338 t:10.8s
+tttg: c143/234 lr:0.000331 t:10.9s
+tttg: c144/234 lr:0.000325 t:11.0s
+tttg: c145/234 lr:0.000319 t:11.1s
+tttg: c146/234 lr:0.000313 t:11.1s
+tttg: c147/234 lr:0.000306 t:11.2s
+tttg: c148/234 lr:0.000300 t:11.3s
+tttg: c149/234 lr:0.000294 t:11.4s
+tttg: c150/234 lr:0.000288 t:11.4s
+tttg: c151/234 lr:0.000282 t:11.5s
+tttg: c152/234 lr:0.000276 t:11.6s
+tttg: c153/234 lr:0.000270 t:11.7s
+tttg: c154/234 lr:0.000264 t:11.7s
+tttg: c155/234 lr:0.000258 t:11.8s
+tttg: c156/234 lr:0.000252 t:11.9s
+tttg: c157/234 lr:0.000246 t:12.0s
+tttg: c158/234 lr:0.000240 t:12.0s
+tttg: c159/234 lr:0.000235 t:12.1s
+tttg: c160/234 lr:0.000229 t:12.2s
+tttg: c161/234 lr:0.000223 t:12.3s
+tttg: c162/234 lr:0.000218 t:12.3s
+tttg: c163/234 lr:0.000212 t:12.4s
+tttg: c164/234 lr:0.000207 t:12.5s
+tttg: c165/234 lr:0.000201 t:12.6s
+tttg: c166/234 lr:0.000196 t:12.6s
+tttg: c167/234 lr:0.000191 t:12.7s
+tttg: c168/234 lr:0.000185 t:12.8s
+tttg: c169/234 lr:0.000180 t:12.9s
+tttg: c170/234 lr:0.000175 t:12.9s
+tttg: c171/234 lr:0.000170 t:13.0s
+tttg: c172/234 lr:0.000165 t:13.1s
+tttg: c173/234 lr:0.000160 t:13.2s
+tttg: c174/234 lr:0.000155 t:13.2s
+tttg: c175/234 lr:0.000150 t:13.3s
+tttg: c176/234 lr:0.000145 t:13.4s
+tttg: c177/234 lr:0.000141 t:13.5s
+tttg: c178/234 lr:0.000136 t:13.5s
+tttg: c179/234 lr:0.000131 t:13.6s
+tttg: c180/234 lr:0.000127 t:13.7s
+tttg: c181/234 lr:0.000122 t:13.8s
+tttg: c182/234 lr:0.000118 t:13.8s
+tttg: c183/234 lr:0.000114 t:13.9s
+tttg: c184/234 lr:0.000109 t:14.0s
+tttg: c185/234 lr:0.000105 t:14.1s
+tttg: c186/234 lr:0.000101 t:14.1s
+tttg: c187/234 lr:0.000097 t:14.2s
+tttg: c188/234 lr:0.000093 t:14.3s
+tttg: c189/234 lr:0.000089 t:14.4s
+tttg: c190/234 lr:0.000085 t:14.5s
+tttg: c191/234 lr:0.000082 t:14.5s
+tttg: c192/234 lr:0.000078 t:14.6s
+tttg: c193/234 lr:0.000074 t:14.7s
+tttg: c194/234 lr:0.000071 t:14.8s
+tttg: c195/234 lr:0.000068 t:14.8s
+tttg: c196/234 lr:0.000064 t:14.9s
+tttg: c197/234 lr:0.000061 t:15.0s
+tttg: c198/234 lr:0.000058 t:15.1s
+tttg: c199/234 lr:0.000055 t:15.1s
+tttg: c200/234 lr:0.000052 t:15.2s
+tttg: c201/234 lr:0.000049 t:15.3s
+tttg: c202/234 lr:0.000046 t:15.4s
+tttg: c203/234 lr:0.000043 t:15.4s
+tttg: c204/234 lr:0.000040 t:15.5s
+tttg: c205/234 lr:0.000038 t:15.6s
+tttg: c206/234 lr:0.000035 t:15.7s
+tttg: c207/234 lr:0.000033 t:15.7s
+tttg: c208/234 lr:0.000030 t:15.8s
+tttg: c209/234 lr:0.000028 t:15.9s
+tttg: c210/234 lr:0.000026 t:16.0s
+tttg: c211/234 lr:0.000024 t:16.0s
+tttg: c212/234 lr:0.000022 t:16.1s
+tttg: c213/234 lr:0.000020 t:16.2s
+tttg: c214/234 lr:0.000018 t:16.3s
+tttg: c215/234 lr:0.000016 t:16.3s
+tttg: c216/234 lr:0.000015 t:16.4s
+tttg: c217/234 lr:0.000013 t:16.5s
+tttg: c218/234 lr:0.000012 t:16.6s
+tttg: c219/234 lr:0.000010 t:16.6s
+tttg: c220/234 lr:0.000009 t:16.7s
+tttg: c221/234 lr:0.000008 t:16.8s
+tttg: c222/234 lr:0.000007 t:16.9s
+tttg: c223/234 lr:0.000005 t:16.9s
+tttg: c224/234 lr:0.000005 t:17.0s
+tttg: c225/234 lr:0.000004 t:17.1s
+tttg: c226/234 lr:0.000003 t:17.2s
+tttg: c227/234 lr:0.000002 t:17.2s
+tttg: c228/234 lr:0.000002 t:17.3s
+tttg: c229/234 lr:0.000001 t:17.4s
+tttg: c230/234 lr:0.000001 t:17.5s
+tttg: c231/234 lr:0.000000 t:17.5s
+tttg: c232/234 lr:0.000000 t:17.6s
+tttg: c233/234 lr:0.000000 t:17.7s
+ttpr: phase:3/3 t:289.2s
+ttp: b728/782 bl:3.0046 bb:1.1118 rl:2.8145 rb:1.0758 dl:1852-1874 gd:1
+ttp: b727/782 bl:2.9261 bb:1.0734 rl:2.8215 rb:1.0757 dl:1834-1851 gd:1
+ttp: b718/782 bl:2.9148 bb:1.0551 rl:2.8265 rb:1.0745 dl:1681-1697 gd:1
+ttp: b709/782 bl:2.9676 bb:1.0680 rl:2.8333 rb:1.0742 dl:1561-1572 gd:1
+ttp: b701/782 bl:2.8647 bb:1.0311 rl:2.8347 rb:1.0722 dl:1481-1491 gd:1
+ttp: b692/782 bl:2.9365 bb:1.0740 rl:2.8387 rb:1.0723 dl:1399-1407 gd:1
+ttp: b684/782 bl:3.0225 bb:1.1090 rl:2.8453 rb:1.0736 dl:1333-1341 gd:1
+ttp: b672/782 bl:2.9841 bb:1.0713 rl:2.8499 rb:1.0736 dl:1253-1258 gd:1
+ttp: b664/782 bl:2.9915 bb:1.1010 rl:2.8542 rb:1.0744 dl:1204-1209 gd:1
+ttp: b656/782 bl:2.9427 bb:1.0235 rl:2.8567 rb:1.0728 dl:1155-1160 gd:1
+ttp: b649/782 bl:2.9786 bb:1.0618 rl:2.8600 rb:1.0725 dl:1120-1124 gd:1
+ttp: b641/782 bl:2.9730 bb:1.1034 rl:2.8629 rb:1.0733 dl:1081-1086 gd:1
+ttp: b633/782 bl:2.9287 bb:1.0737 rl:2.8645 rb:1.0733 dl:1042-1046 gd:1
+ttp: b625/782 bl:2.9759 bb:1.0934 rl:2.8670 rb:1.0738 dl:1007-1011 gd:1
+ttp: b616/782 bl:2.9206 bb:1.0385 rl:2.8681 rb:1.0730 dl:970-974 gd:1
+ttp: b608/782 bl:2.9312 bb:1.0711 rl:2.8694 rb:1.0730 dl:939-942 gd:1
+ttp: b600/782 bl:2.9789 bb:1.0480 rl:2.8715 rb:1.0725 dl:907-911 gd:1
+ttp: b593/782 bl:2.9941 bb:1.0767 rl:2.8737 rb:1.0725 dl:883-887 gd:1
+ttp: b585/782 bl:2.8988 bb:1.0189 rl:2.8741 rb:1.0715 dl:858-861 gd:1
+ttp: b577/782 bl:2.9605 bb:1.0790 rl:2.8756 rb:1.0717 dl:833-836 gd:1
+ttp: b569/782 bl:2.9220 bb:1.0483 rl:2.8763 rb:1.0713 dl:810-813 gd:1
+ttp: b561/782 bl:2.8913 bb:1.0495 rl:2.8765 rb:1.0709 dl:787-790 gd:1
+ttp: b553/782 bl:3.0032 bb:1.0779 rl:2.8784 rb:1.0711 dl:764-767 gd:1
+ttp: b544/782 bl:2.8742 bb:1.0323 rl:2.8783 rb:1.0705 dl:740-742 gd:1
+ttp: b536/782 bl:2.8884 bb:1.0368 rl:2.8784 rb:1.0700 dl:721-723 gd:1
+ttp: b528/782 bl:3.0104 bb:1.0747 rl:2.8801 rb:1.0701 dl:703-705 gd:1
+ttp: b520/782 bl:2.9482 bb:1.0884 rl:2.8810 rb:1.0703 dl:684-686 gd:1
+ttp: b512/782 bl:3.0282 bb:1.0673 rl:2.8827 rb:1.0703 dl:665-667 gd:1
+ttp: b504/782 bl:2.9632 bb:1.0628 rl:2.8836 rb:1.0702 dl:648-650 gd:1
+ttp: b496/782 bl:3.0287 bb:1.0718 rl:2.8852 rb:1.0702 dl:631-633 gd:1
+ttp: b488/782 bl:2.9694 bb:1.0725 rl:2.8861 rb:1.0702 dl:614-616 gd:1
+ttp: b480/782 bl:2.9960 bb:1.0633 rl:2.8873 rb:1.0702 dl:598-600 gd:1
+ttp: b473/782 bl:2.8757 bb:1.0579 rl:2.8871 rb:1.0700 dl:585-586 gd:1
+ttp: b466/782 bl:2.9950 bb:1.0779 rl:2.8882 rb:1.0701 dl:572-573 gd:1
+ttp: b458/782 bl:3.0214 bb:1.0821 rl:2.8894 rb:1.0702 dl:558-560 gd:1
+ttp: b450/782 bl:2.9038 bb:1.0505 rl:2.8895 rb:1.0701 dl:545-546 gd:1
+ttp: b442/782 bl:3.0104 bb:1.0974 rl:2.8906 rb:1.0703 dl:530-532 gd:1
+ttp: b434/782 bl:2.9406 bb:1.0505 rl:2.8910 rb:1.0701 dl:517-518 gd:1
+ttp: b426/782 bl:2.9756 bb:1.0424 rl:2.8917 rb:1.0699 dl:502-504 gd:1
+ttp: b418/782 bl:2.8980 bb:1.0568 rl:2.8917 rb:1.0698 dl:490-492 gd:1
+ttp: b410/782 bl:3.0749 bb:1.1152 rl:2.8931 rb:1.0701 dl:477-479 gd:1
+ttp: b402/782 bl:3.0105 bb:1.0573 rl:2.8940 rb:1.0700 dl:465-466 gd:1
+ttp: b394/782 bl:2.9979 bb:1.0770 rl:2.8947 rb:1.0701 dl:453-455 gd:1
+ttp: b386/782 bl:2.9975 bb:1.1161 rl:2.8954 rb:1.0704 dl:442-444 gd:1
+ttp: b378/782 bl:2.9480 bb:1.0789 rl:2.8957 rb:1.0705 dl:431-432 gd:1
+ttp: b370/782 bl:3.0145 bb:1.0662 rl:2.8965 rb:1.0704 dl:420-421 gd:1
+ttp: b362/782 bl:3.0199 bb:1.0873 rl:2.8973 rb:1.0705 dl:409-410 gd:1
+ttp: b354/782 bl:3.0731 bb:1.1116 rl:2.8983 rb:1.0708 dl:399-400 gd:1
+ttp: b346/782 bl:3.0608 bb:1.1085 rl:2.8993 rb:1.0710 dl:389-391 gd:1
+ttp: b338/782 bl:3.0263 bb:1.1021 rl:2.9000 rb:1.0712 dl:379-380 gd:1
+ttp: b330/782 bl:3.0980 bb:1.1372 rl:2.9011 rb:1.0715 dl:368-369 gd:1
+ttp: b322/782 bl:2.9771 bb:1.0612 rl:2.9015 rb:1.0715 dl:359-360 gd:1
+ttp: b314/782 bl:2.9803 bb:1.0708 rl:2.9019 rb:1.0715 dl:349-350 gd:1
+ttp: b306/782 bl:3.0085 bb:1.1226 rl:2.9024 rb:1.0717 dl:339-340 gd:1
+ttp: b298/782 bl:3.0562 bb:1.1055 rl:2.9031 rb:1.0719 dl:330-331 gd:1
+ttp: b290/782 bl:3.0786 bb:1.1542 rl:2.9040 rb:1.0723 dl:321-322 gd:1
+ttp: b282/782 bl:2.9773 bb:1.0692 rl:2.9043 rb:1.0723 dl:313-314 gd:1
+ttp: b274/782 bl:3.0473 bb:1.1183 rl:2.9049 rb:1.0725 dl:304-305 gd:1
+ttp: b266/782 bl:3.0666 bb:1.1452 rl:2.9056 rb:1.0728 dl:296-297 gd:1
+ttp: b258/782 bl:3.0342 bb:1.1369 rl:2.9061 rb:1.0730 dl:287-288 gd:1
+ttp: b250/782 bl:3.0416 bb:1.0988 rl:2.9066 rb:1.0731 dl:279-280 gd:1
+ttp: b242/782 bl:3.0447 bb:1.1310 rl:2.9072 rb:1.0734 dl:271-272 gd:1
+ttp: b234/782 bl:3.0329 bb:1.1291 rl:2.9076 rb:1.0736 dl:264-265 gd:1
+ttp: b226/782 bl:3.0620 bb:1.0996 rl:2.9082 rb:1.0737 dl:256-257 gd:1
+ttp: b218/782 bl:3.0521 bb:1.1251 rl:2.9087 rb:1.0738 dl:249-250 gd:1
+ttp: b210/782 bl:3.1324 bb:1.1732 rl:2.9094 rb:1.0742 dl:242-243 gd:1
+ttp: b201/782 bl:3.1260 bb:1.1630 rl:2.9101 rb:1.0744 dl:234-235 gd:1
+ttp: b194/782 bl:3.1037 bb:1.1871 rl:2.9108 rb:1.0748 dl:228-229 gd:1
+ttp: b186/782 bl:3.0437 bb:1.1122 rl:2.9112 rb:1.0749 dl:221-222 gd:1
+ttp: b177/782 bl:3.1475 bb:1.1788 rl:2.9118 rb:1.0752 dl:214-215 gd:1
+ttp: b170/782 bl:3.1297 bb:1.1011 rl:2.9125 rb:1.0753 dl:208-209 gd:1
+ttp: b161/782 bl:3.0903 bb:1.1337 rl:2.9129 rb:1.0754 dl:201-202 gd:1
+ttp: b153/782 bl:3.1118 bb:1.1536 rl:2.9135 rb:1.0756 dl:195-196 gd:1
+ttp: b144/782 bl:3.0668 bb:1.1229 rl:2.9139 rb:1.0758 dl:188-189 gd:1
+ttp: b138/782 bl:3.2120 bb:1.2226 rl:2.9146 rb:1.0761 dl:183-184 gd:1
+ttp: b130/782 bl:3.0480 bb:1.1269 rl:2.9149 rb:1.0762 dl:177-178 gd:1
+ttp: b122/782 bl:3.1487 bb:1.1805 rl:2.9155 rb:1.0765 dl:172-172 gd:1
+ttp: b113/782 bl:3.1116 bb:1.1420 rl:2.9159 rb:1.0766 dl:165-166 gd:1
+ttp: b104/782 bl:3.1067 bb:1.1623 rl:2.9163 rb:1.0768 dl:159-160 gd:1
+ttp: b98/782 bl:3.2355 bb:1.2031 rl:2.9170 rb:1.0771 dl:155-155 gd:1
+ttp: b91/782 bl:3.1575 bb:1.1863 rl:2.9174 rb:1.0773 dl:150-150 gd:1
+ttp: b84/782 bl:3.2008 bb:1.1720 rl:2.9180 rb:1.0775 dl:145-145 gd:1
+ttp: b76/782 bl:3.2779 bb:1.2063 rl:2.9186 rb:1.0777 dl:139-139 gd:1
+ttp: b66/782 bl:3.2206 bb:1.2024 rl:2.9192 rb:1.0779 dl:132-133 gd:1
+ttp: b58/782 bl:3.2927 bb:1.2325 rl:2.9198 rb:1.0782 dl:126-127 gd:1
+ttp: b52/782 bl:3.2013 bb:1.1695 rl:2.9202 rb:1.0783 dl:121-121 gd:1
+ttp: b43/782 bl:3.2883 bb:1.2398 rl:2.9208 rb:1.0786 dl:114-115 gd:1
+ttp: b33/782 bl:3.2245 bb:1.2099 rl:2.9212 rb:1.0787 dl:107-108 gd:1
+ttp: b25/782 bl:3.4124 bb:1.3144 rl:2.9219 rb:1.0790 dl:100-101 gd:1
+ttp: b17/782 bl:3.3719 bb:1.2706 rl:2.9224 rb:1.0793 dl:92-94 gd:1
+ttp: b9/782 bl:3.4344 bb:1.2405 rl:2.9230 rb:1.0794 dl:83-84 gd:1
+quantized_phased_ttt val_loss:2.95358723 val_bpb:1.08305223 eval_time:371644ms
+experiment_logged:run_e4db68

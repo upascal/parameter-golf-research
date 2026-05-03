@@ -1,0 +1,38 @@
+{
+  "version": "10B-sp12288-caseops_v1",
+  "tokenizers": [
+    {
+      "name": "sp_bpe_12288_caseops_v1",
+      "kind": "sentencepiece_bpe",
+      "vocab_size": 12288,
+      "bos_id": 1,
+      "eos_id": 2,
+      "model_path": "tokenizers/fineweb_12288_bpe_caseops_v1.model",
+      "vocab_path": "tokenizers/fineweb_12288_bpe_caseops_v1.vocab",
+      "text_transform": "lossless_caps_caseops_v1",
+      "reserve_text_transform_controls": true
+    }
+  ],
+  "datasets": [
+    {
+      "name": "fineweb10B_sp12288_caseops_v1",
+      "tokenizer_name": "sp_bpe_12288_caseops_v1",
+      "tokenizer_kind": "sentencepiece_bpe",
+      "path": "datasets/datasets/fineweb10B_sp12288_caseops_v1",
+      "train_glob": "datasets/datasets/fineweb10B_sp12288_caseops_v1/fineweb_train_*.bin",
+      "val_glob": "datasets/datasets/fineweb10B_sp12288_caseops_v1/fineweb_val_*.bin",
+      "vocab_size": 12288,
+      "bos_id": 1,
+      "eos_id": 2,
+      "text_transform": "lossless_caps_caseops_v1",
+      "stats": {
+        "files_total": 81,
+        "files_val": 1,
+        "files_train": 80,
+        "tokens_total": 9064913621,
+        "tokens_val": 45796650,
+        "tokens_train": 9019116971
+      }
+    }
+  ]
+}

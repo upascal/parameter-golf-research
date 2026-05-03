@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# RunPod / HF tokens (just in case)
+*hf_token*
+*runpod*api*
+
+# Large model artifacts
+*.ptz
+*.safetensors
+*.pt
+*.pth
+
+# Compressed/temp uploads
+*train_gpt_submit.py
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Local data caches (re-downloadable from HF)
+data/datasets/
+data/tokenizers/*.model
+data/tokenizers/*.vocab
+
+# Training run scratch
+logs/8xh100_*.log
+logs/wave*_launch*.log
